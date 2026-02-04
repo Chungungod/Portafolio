@@ -1,0 +1,424 @@
+/* ===============================
+   BASE GLOBAL
+================================ */
+
+:root {
+  /* tipografía */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* 🎨 colores (modo claro) */
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+
+  --card-bg: rgba(15, 23, 42, 0.03);
+  --border: rgba(15, 23, 42, 0.08);
+
+  --birds-primary: rgba(37, 99, 235, 0.5);
+  --birds-secondary: rgba(15, 23, 42, 0.35);
+
+  /* sistema */
+  color-scheme: light dark;
+  background-color: var(--bg);
+  color: var(--text);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+body.dark {
+  --bg: #0b0f1a;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+
+  --birds-primary: rgba(56, 189, 248, 0.6);
+  --birds-secondary: rgba(255, 255, 255, 0.25);
+}
+
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===============================
+   SECCIONES GENERALES
+================================ */
+
+.section {
+  min-height: 100vh;
+  padding: 6rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 3rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 4rem;
+  color: var(--text-main);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 1.5rem auto 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--accent),
+    transparent
+  );
+}
+
+/* ===============================
+   HERO
+================================ */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  font-family: 'Space Grotesk', sans-serif;
+
+  opacity: 0;
+  transform: translateY(40px);
+  animation: hero-enter 1s ease-out forwards;
+}
+
+@keyframes hero-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero > *:not(.birds-bg) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.hero-subtitle {
+  font-size: 1.4rem;
+  margin-top: 1rem;
+  color: var(--text-muted);
+}
+
+.hero-text {
+  margin-top: 1.5rem;
+  max-width: 520px;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   LOGO (BOTÓN HOME)
+================================ */
+
+.hero-logo {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: 10;
+  cursor: pointer;
+}
+
+
+
+.hero-logo img {
+  width: 12rem;   /* prueba entre 7–10rem */
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+
+.hero-logo:hover img {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.hero-logo:active img {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .hero-logo img {
+    width: 14rem;
+  }
+
+  .hero-logo {
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+
+.navbar {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  z-index: 40;
+}
+
+.navbar-inner {
+  display: flex;
+  gap: 2.5rem;
+  padding: 0.75rem 1.5rem;
+  justify-content: center;
+}
+
+.nav-link {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+ color: var(--muted);
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.navbar:hover .nav-link {
+  opacity: 0.3;
+  color: var(--accent);
+}
+
+.navbar .nav-link:hover {
+  opacity: 1;
+  color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    top: 12px;
+  }
+
+  .navbar-inner {
+    gap: 1.25rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.8rem;
+  }
+
+  .navbar:hover .nav-link {
+    opacity: 1;
+  }
+}
+
+/* ===============================
+   EXPERTISE
+================================ */
+
+.expertise {
+  background: white;
+}
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.expertise-card {
+ background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2.5rem;
+  text-align: center;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.expertise-card h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.expertise-card p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.expertise-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 900px) {
+  .expertise-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===============================
+   EXPERIENCE (BASE LIMPIA)
+================================ */
+
+.experience {
+  background: white;
+}
+
+.experience-list {
+  max-width: 900px;
+  margin: 4rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.experience-header {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  color: var(--text-main);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  cursor: pointer;
+}
+
+.experience-content {
+  padding: 1.8rem;
+  background: #f9fafb;
+  border-radius: 14px;
+  color: var(--text-muted);
+}
+
+.experience-location {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.experience-description {
+  line-height: 1.6;
+}
+
+/* ===============================
+   TECH PILL
+================================ */
+
+.tech-pill {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgba(75, 209, 250, 0.15);
+  color: var(--accent);
+}
+
+/* Contenedor de bandadas */
+.birds-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Bandada */
+.birds-background::before,
+.birds-background::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: -30%;
+  width: 160%;
+  height: 60%;
+  background-repeat: repeat;
+  background-size: 120px 60px;
+  opacity: 0.08;
+  animation: fly 90s linear infinite;
+}
+
+/* Primera capa */
+.birds-background::before {
+  background-image:
+    radial-gradient(circle at 10% 50%, #000 2px, transparent 3px),
+    radial-gradient(circle at 25% 30%, #000 1.5px, transparent 3px),
+    radial-gradient(circle at 40% 60%, #000 2px, transparent 3px),
+    radial-gradient(circle at 60% 40%, #000 1.5px, transparent 3px),
+    radial-gradient(circle at 80% 55%, #000 2px, transparent 3px);
+}
+
+/* Segunda capa (más lenta y lejana) */
+.birds-background::after {
+  top: 40%;
+  opacity: 0.04;
+  animation-duration: 140s;
+  background-image:
+    radial-gradient(circle at 15% 50%, #000 1.5px, transparent 3px),
+    radial-gradient(circle at 35% 35%, #000 1px, transparent 3px),
+    radial-gradient(circle at 55% 60%, #000 1.5px, transparent 3px),
+    radial-gradient(circle at 75% 45%, #000 1px, transparent 3px);
+}
+
+/* Animación */
+@keyframes fly {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(40%);
+  }
+}
+
+.birds-background canvas {
+  filter: hue-rotate(15deg) saturate(1.2);
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
