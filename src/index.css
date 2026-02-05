@@ -12,37 +12,26 @@
   --bg: #ffffff;
   --text: #0f172a;
   --muted: #64748b;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
 
   --accent: #2563eb;
   --accent-soft: rgba(37, 99, 235, 0.12);
 
   --card-bg: rgba(15, 23, 42, 0.03);
   --border: rgba(15, 23, 42, 0.08);
+  --border-soft: rgba(15, 23, 42, 0.1);
 
   --birds-primary: rgba(37, 99, 235, 0.5);
   --birds-secondary: rgba(15, 23, 42, 0.35);
 
   /* sistema */
-  color-scheme: light dark;
+  color-scheme: light;
   background-color: var(--bg);
   color: var(--text);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-}
-body.dark {
-  --bg: #0b0f1a;
-  --text: #e5e7eb;
-  --muted: #94a3b8;
-
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.12);
-
-  --card-bg: rgba(255, 255, 255, 0.04);
-  --border: rgba(255, 255, 255, 0.08);
-
-  --birds-primary: rgba(56, 189, 248, 0.6);
-  --birds-secondary: rgba(255, 255, 255, 0.25);
 }
 
 
@@ -299,6 +288,40 @@ a {
   background: white;
 }
 
+/* ===============================
+   HABILIDADES
+================================ */
+
+.skills-grid {
+  max-width: 900px;
+  margin: 4rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.skill-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text-main);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.skill-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .experience-list {
   max-width: 900px;
   margin: 4rem auto 0;
@@ -412,13 +435,5 @@ a {
 
 .birds-background canvas {
   filter: hue-rotate(15deg) saturate(1.2);
-}
-
-.theme-toggle {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 1.1rem;
-  color: var(--muted);
 }
 
